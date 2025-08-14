@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kanban Todo List</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>Kanban Todo List</h1>
+
+   
+
+    <form action="/add" method="POST">
+
+        <input type="text" name="title" placeholder="Add new task" required>
+
+        <button type="submit">Add</button>
+
+    </form>
+
+
+
+    <div class="board">
+
+        <div class="column">
+
+            <h2>To Do</h2>
+
+            {% for task in todo_tasks %}
+
+            <div class="task">
+
+                {{ task[1] }}
+
+                <div class="actions">
+
+                    <a href="/update/{{ task[0] }}/In Progress">→</a>
+
+                    <a href="/delete/{{ task[0] }}">✕</a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+
+        <div class="column">
+
+            <h2>In Progress</h2>
+
+            {% for task in inprogress_tasks %}
+
+            <div class="task">
+
+                {{ task[1] }}
+
+                <div class="actions">
+
+                    <a href="/update/{{ task[0] }}/To Do">←</a>
+
+                    <a href="/update/{{ task[0] }}/Done">→</a>
+
+                    <a href="/delete/{{ task[0] }}">✕</a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+
+        <div class="column">
+
+            <h2>Done</h2>
+
+            {% for task in done_tasks %}
+
+            <div class="task">
+
+                {{ task[1] }}
+
+                <div class="actions">
+
+                    <a href="/update/{{ task[0] }}/In Progress">←</a>
+
+                    <a href="/delete/{{ task[0] }}">✕</a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
